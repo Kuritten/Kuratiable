@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "throng",
+  "version": "${version}",
+  "name": "Throng",
+  "description": "Adaptive performance for worlds with very large numbers of entities.",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.throng.Throng"],
+    "client": ["dev.throng.client.ThrongClient"]
+  },
+  "mixins": [
+    "throng.mixins.json",
+    { "config": "throng.client.mixins.json", "environment": "client" }
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
