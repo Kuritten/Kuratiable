@@ -23,6 +23,7 @@ public final class Throng implements ModInitializer {
     public static final LoadController SERVER_LOAD = new LoadController(new double[] {0.8, 1.0, 1.5}, 100, 0.05);
     public static final PathBudget PATHS = new PathBudget();
     public static long skippedThinks;
+    public static long skippedMobTicks;
     private static long tickStart;
 
     @Override
@@ -37,6 +38,8 @@ public final class Throng implements ModInitializer {
             int level = level();
             PATHS.newTick(level == 0 ? Integer.MAX_VALUE : config.pathBudget[level - 1]);
         });
+        ServerTickEvents.START_WORLD_TICK.register(Distances::prepare);
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> Distances.clear());
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             if (tickStart != 0) SERVER_LOAD.sample((System.nanoTime() - tickStart) / 50_000_000.0);
         });

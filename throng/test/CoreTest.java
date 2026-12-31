@@ -58,6 +58,18 @@ public class CoreTest {
         bad.sanitize();
         check(bad.pathBudget.length == 3 && bad.entityRenderDistance.length == 3, "arrays repaired");
         check(bad.targetFps == 60 && bad.midAiRadius == bad.fullAiRadius, "numbers repaired");
+        check(AiTiers.mobTickInterval(c, 0, 1e9) == 1, "no load, every tick");
+        check(AiTiers.mobTickInterval(c, 3, 100) == 1, "near mobs every tick");
+        check(AiTiers.mobTickInterval(c, 1, 1e6) == 2 && AiTiers.mobTickInterval(c, 3, 1e6) == 4, "far intervals");
+
+        double[] mobs = new double[30_000];
+        for (int i = 0; i < 10_000; i++) mobs[i * 3] = i;
+        double[] out = new double[10_000];
+        ParallelDistances.compute(mobs, 10_000, new double[] {0, 0, 0, 9_999, 0, 0}, out);
+        for (int i = 0; i < 10_000; i++) {
+            double d = Math.min(i, 9_999 - i);
+            check(out[i] == d * d, "parallel distance " + i);
+        }
         System.out.println("OK: " + checks + " checks passed");
     }
 }

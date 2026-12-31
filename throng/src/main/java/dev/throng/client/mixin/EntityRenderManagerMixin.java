@@ -20,7 +20,7 @@ public abstract class EntityRenderManagerMixin {
     private void throng$distanceCull(Entity entity, Frustum frustum, double x, double y, double z,
                                      CallbackInfoReturnable<Boolean> cir) {
         int level = ThrongClient.level();
-        if (level == 0 || entity instanceof PlayerEntity || entity instanceof WitherEntity
+        if (level == 0 || !Throng.config.cullEntities || entity instanceof PlayerEntity || entity instanceof WitherEntity
                 || entity instanceof EnderDragonEntity || entity.isGlowing()) return;
         double max = Throng.config.entityRenderDistance[level - 1];
         if (entity.squaredDistanceTo(x, y, z) > max * max) cir.setReturnValue(false);

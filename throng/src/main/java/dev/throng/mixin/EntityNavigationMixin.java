@@ -27,7 +27,7 @@ public abstract class EntityNavigationMixin {
             at = @At("HEAD"), cancellable = true)
     private void throng$budget(Set<BlockPos> targets, int range, boolean useHeadPos, int distance,
                                float followRange, CallbackInfoReturnable<Path> cir) {
-        if (Throng.level() == 0 || !(entity.getEntityWorld() instanceof ServerWorld world)) return;
+        if (Throng.level() == 0 || !Throng.config.limitPaths || !(entity.getEntityWorld() instanceof ServerWorld world)) return;
         // Vanilla reuses this path without searching, so it costs nothing.
         if (currentPath != null && !currentPath.isFinished() && targets.contains(currentTarget)) return;
         boolean priority = entity.getTarget() != null;

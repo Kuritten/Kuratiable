@@ -2,6 +2,6 @@
   "required": true,
   "package": "dev.throng.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["MobEntityMixin", "EntityNavigationMixin"],
+  "mixins": ["MobEntityMixin", "EntityNavigationMixin", "ServerWorldMixin", "LivingEntityMixin"],
   "injectors": { "defaultRequire": 1 }
 }

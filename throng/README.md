@@ -1,9 +1,8 @@
-# Throng 0.1.0 (Minecraft 1.21.11, Fabric)
+# Throng 0.2.0 (Minecraft 1.21.11, Fabric)
 
 Adaptive performance for worlds with very large numbers of entities.
 
-**Status: not yet compiled against Minecraft or run in game.** Only the plain-Java
-decision logic (`core/`) has been tested. Expect to fix something on the first build.
+**Status: experimental.** 0.1.0 ran in game; features added in 0.2.0 are untested there.
 
 ## Build
 
@@ -11,22 +10,25 @@ Easiest: push this folder to a GitHub repository. The included workflow builds i
 and the jar appears under the run's Artifacts.
 
 Locally (JDK 25, same as Fabric's example project): `./gradlew build` (Windows: `gradlew.bat build`).
-The jar is `build/libs/throng-0.1.0.jar`. Install it with Fabric API.
+The jar is `build/libs/throng-0.2.0.jar`. Install it with Fabric API.
 
 ## What it does
 
-Nothing changes until the server tick passes about 40 ms or FPS falls below the target.
+Everything except `freezeanimations` waits until the server or frame rate is struggling.
+Switch features with `/throng feature <name> on|off` (until restart) or in `config/throng.json`.
 
-| Under load | Effect | Trade-off |
+| Feature | Effect | Trade-off |
 |---|---|---|
-| Distant mobs without a target | Re-evaluate goals less often | React later; finished behaviours can run a bit longer |
-| Pathfinding | Capped searches per tick for distant, idle mobs | They keep the old path, or wait |
-| Low FPS | Distant entities are not drawn | Visible pop-in |
-| Very low FPS | Animated textures run at half speed | Slower water, lava, fire |
+| `mobticks` | Distant idle mobs update every 2 to 4 ticks | Slow motion, slower growth and breeding; farms can change |
+| `goals`, `paths` | Fewer AI checks and path searches | Slower reactions |
+| `pushing` | Distant mobs push each other half as often | More overlapping |
+| `randomticks` | Fewer random block ticks | Crops and leaves change more slowly |
+| `multicore` (off) | Mob distances computed on all cores | Small job: expect little or no gain |
+| `culling` | Distant entities not drawn | Pop-in |
+| `particles` | Fewer particles stored and drawn | Thinner effects |
+| `slowanimations`, `freezeanimations` (off) | Animated textures slowed or stopped | Looks |
 
-Not covered: villager, piglin and other "brain" AI (only goal-based AI is throttled),
-multicore work, memory, chunks, lighting, redstone, fluids, block entities,
-emissive textures and models.
+Not covered: redstone, fluids, block entities, lighting, emissive textures, models.
 
 ## Test it
 
@@ -37,7 +39,7 @@ Use a creative superflat world with cheats on.
 3. `/throng off`, wait, check again. Compare tick time (also F3 + 2).
 4. Clean up with `/kill @e[tag=throng_test]`.
 
-Cows within 24 blocks of you are never throttled. Settings: `config/throng.json`.
+Mobs within 24 blocks of you keep full AI and ticks. Settings: `config/throng.json`.
 
 ## Use alongside
 

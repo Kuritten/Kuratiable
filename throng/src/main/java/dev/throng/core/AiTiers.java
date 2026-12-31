@@ -14,6 +14,12 @@ public final class AiTiers {
         return base << (Math.min(level, 3) - 1);
     }
 
+    /** Ticks between full updates of a distant idle mob: 1 means every tick. */
+    public static int mobTickInterval(Config c, int level, double playerDistanceSq) {
+        if (level <= 0 || playerDistanceSq <= c.fullAiRadius * c.fullAiRadius) return 1;
+        return Math.min(level, 3) + 1;
+    }
+
     /** The id term spreads mobs across ticks so they do not all think at once. */
     public static boolean thinks(int age, int id, int interval) {
         return interval <= 1 || age <= 1 || Math.floorMod(age + id, interval) == 0;

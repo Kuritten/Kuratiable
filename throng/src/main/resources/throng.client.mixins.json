@@ -2,6 +2,6 @@
   "required": true,
   "package": "dev.throng.client.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["EntityRenderManagerMixin", "TextureManagerMixin"],
+  "client": ["EntityRenderManagerMixin", "TextureManagerMixin", "ParticleManagerMixin"],
   "injectors": { "defaultRequire": 1 }
 }

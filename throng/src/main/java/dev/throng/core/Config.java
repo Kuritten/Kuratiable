@@ -13,6 +13,20 @@ public final class Config {
     public double[] entityRenderDistance = {96, 64, 40};
     public boolean slowTextureAnimations = true;
 
+    /* Experiments: each can be switched with /throng feature <name> on|off */
+    public boolean throttleGoals = true;
+    public boolean limitPaths = true;
+    /** Skip whole ticks of distant idle mobs. The biggest saving and the biggest behaviour change. */
+    public boolean skipMobTicks = true;
+    public boolean reducePushing = true;
+    /** Fewer random block ticks: crops, leaves and the like change more slowly. */
+    public boolean reduceRandomTicks = true;
+    /** Work out mob-to-player distances on several CPU cores. */
+    public boolean multicore = false;
+    public boolean cullEntities = true;
+    public boolean reduceParticles = true;
+    public boolean freezeTextureAnimations = false;
+
     /** Replaces missing or nonsensical values so a bad edit cannot crash the game. */
     public Config sanitize() {
         Config d = new Config();

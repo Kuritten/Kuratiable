@@ -16,6 +16,11 @@ public abstract class TextureManagerMixin {
     /** At load level 2 and above, animated textures run at half speed. */
     @Inject(method = "tick", at = @At("HEAD"), cancellable = true)
     private void throng$slowAnimations(CallbackInfo ci) {
+        if (!Throng.config.enabled) return;
+        if (Throng.config.freezeTextureAnimations) {
+            ci.cancel();
+            return;
+        }
         if (!Throng.config.slowTextureAnimations || ThrongClient.level() < 2) return;
         throng$skip = !throng$skip;
         if (throng$skip) ci.cancel();
